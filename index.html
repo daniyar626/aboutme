@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маратов Данияр</title>
+<meta name="description" content="Маратов Данияр — студент Astana IT University по кибербезопасности. Пишу сервисы на LLM и инструменты для специалистов по безопасности.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D5C86'/%3E%3Crect x='12' y='34' width='40' height='14' rx='3' fill='%23FFE45C'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23ffffff'%3EДМ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F6F8;
+    --ink: #15212B;
+    --muted: #56636F;
+    --accent: #0D5C86;
+    --rule: #CDD6DE;
+    --mark: #FFE97A;
+    --mark-ink: #15212B;
+    --display: "Unbounded", "Arial Black", sans-serif;
+    --text: "Golos Text", "Segoe UI", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0F1820;
+      --ink: #E4EBF0;
+      --muted: #9BA9B5;
+      --accent: #6CB8E3;
+      --rule: #2A3A47;
+      --mark: #5C4E0C;
+      --mark-ink: #FFF6C9;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  p { margin: 0 0 0.9em; }
+  p:last-child { margin-bottom: 0; }
+  mark {
+    background: var(--mark);
+    color: var(--mark-ink);
+    padding: 0.08em 0.22em;
+    margin: 0 -0.22em;
+    border-radius: 0.25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 16px; top: 16px; background: var(--paper); padding: 8px 12px; z-index: 10; }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- шапка ---------- */
+  .hero { padding: 88px 0 64px; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8.2vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 28px;
+  }
+  .hero h1 span { display: block; }
+  .hero-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: end;
+  }
+  .lead { font-size: 1.25rem; line-height: 1.55; max-width: 36em; }
+  .lead p { margin-bottom: 0.7em; }
+  .contacts { list-style: none; margin: 0; padding: 0; font-size: 1rem; }
+  .contacts li { padding: 6px 0; border-top: 1px solid var(--rule); display: flex; gap: 14px; justify-content: space-between; }
+  .contacts li:last-child { border-bottom: 1px solid var(--rule); }
+  .contacts span { color: var(--muted); }
+
+  /* ---------- разделы ---------- */
+  .section {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 40px;
+    padding: 56px 0;
+    border-top: 3px solid var(--ink);
+  }
+  .section > h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section > h2 .sticky { position: sticky; top: 24px; display: block; }
+  .note { color: var(--muted); margin-bottom: 28px; max-width: 40em; }
+
+  /* интересы */
+  .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+  .pairs h3, .goals h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 6px; }
+  .pairs p, .goals p { color: var(--muted); }
+
+  /* проекты */
+  .project { padding: 0 0 44px; margin: 0 0 44px; border-bottom: 1px solid var(--rule); max-width: 46em; }
+  .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .project-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 4px; }
+  .project h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .links { display: flex; gap: 16px; font-size: 0.95rem; font-weight: 500; }
+  .what { font-size: 1.125rem; font-weight: 500; margin: 0 0 14px; }
+  .context { color: var(--muted); font-size: 0.95rem; margin: -10px 0 14px; }
+  .mine { margin: 16px 0; }
+  .mine strong { font-weight: 600; }
+  .stack { color: var(--muted); font-size: 0.95rem; }
+
+  /* обучение и опыт */
+  .timeline { list-style: none; margin: 0 0 40px; padding: 0; max-width: 46em; }
+  .timeline li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .timeline li:last-child { border-bottom: 1px solid var(--rule); }
+  .when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-top: 2px; }
+  .timeline h3 { font-size: 1.0625rem; font-weight: 600; margin: 0; }
+  .timeline .org { color: var(--accent); margin: 0 0 4px; }
+  .timeline p { color: var(--muted); }
+  .facts { max-width: 46em; }
+  .facts h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 6px; }
+  .facts > div { margin-bottom: 22px; }
+  .facts ul { margin: 0; padding-left: 1.1em; }
+  .facts li { margin: 2px 0; }
+
+  /* цели */
+  .goals { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+
+  footer { border-top: 3px solid var(--ink); padding: 28px 0 56px; color: var(--muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 56px 0 44px; }
+    .hero-body { grid-template-columns: 1fr; gap: 32px; }
+    .section { grid-template-columns: 1fr; gap: 22px; padding: 40px 0; }
+    .section > h2 { font-size: 1.3rem; }
+    .section > h2 .sticky { position: static; }
+  }
+  @media (max-width: 620px) {
+    .page { padding: 0 16px; }
+    body { font-size: 1rem; }
+    .lead { font-size: 1.1rem; }
+    .pairs, .goals { grid-template-columns: 1fr; gap: 24px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    .project h3 { font-size: 1.35rem; }
+    .contacts li { flex-direction: column; gap: 0; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .section > h2 .sticky { position: static; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">К проектам</a>
+<div class="page">
+
+  <header class="hero">
+    <h1><span>Маратов</span><span>Данияр</span></h1>
+    <div class="hero-body">
+      <div class="lead">
+        <p>Студент 3-го курса Astana IT University, направление «Кибербезопасность». Пишу сервисы на LLM и инструменты для специалистов по безопасности. Живу в Астане.</p>
+        <p>Мне важно, чтобы инструмент показывал не только ответ, но и то, на чём он основан: реплику из диалога, строку из лога, кадр из видео.</p>
+      </div>
+      <ul class="contacts" aria-label="Контакты">
+        <li><span>Почта</span><a href="mailto:daniarmaratov06@gmail.com">daniarmaratov06@gmail.com</a></li>
+        <li><span>Telegram</span><a href="https://t.me/daniiiiyar">@daniiiiyar</a></li>
+        <li><span>GitHub</span><a href="https://github.com/daniyar626">daniyar626</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="h-interests">
+      <h2 id="h-interests"><span class="sticky">Что мне интересно</span></h2>
+      <div class="pairs">
+        <div>
+          <h3>Мониторинг и защита</h3>
+          <p>На стажировке в Astana Hub работал с Wazuh, Suricata и Arkime. Меня занимает задача найти среди сотен алертов те, на которые действительно нужно реагировать.</p>
+        </div>
+        <div>
+          <h3>LLM, которым можно доверять</h3>
+          <p>Строгая JSON-схема ответа, несколько прогонов с голосованием, проверка результата кодом. Модель предлагает, решение остаётся за человеком.</p>
+        </div>
+        <div>
+          <h3>Инструменты на казахском</h3>
+          <p>AegisFlow и AI Anatomy Tutor работают на казахском и русском, Chygys понимает ещё и английский. Казахский — мой родной язык, и я хочу, чтобы хорошие инструменты были на нём.</p>
+        </div>
+        <div>
+          <h3>Объяснять другим</h3>
+          <p>Год преподавал информатику в образовательном центре Zerdeli. Это научило разбирать сложное на простые шаги.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects"><span class="sticky">Проекты</span></h2>
+      <div>
+        <p class="note">Все проекты открыты на GitHub. <mark>Жёлтым</mark> отмечено то, что я сделал сам.</p>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Chygys</h3>
+            <div class="links"><a href="https://daniyar626.github.io/chygys/">Демо</a><a href="https://github.com/daniyar626/chygys">Код</a></div>
+          </div>
+          <p class="what">Оценка качества диалогов поддержки с помощью LLM</p>
+          <p class="context">2026, командный проект</p>
+          <p>Сервис проверяет чаты и звонки операторов на русском, казахском и английском по чек-листу качества. По каждому критерию выдаёт балл, обоснование и реплику-доказательство. Оценку можно оспорить: проверяющий пересматривает её, итог пересчитывается. Баллы считает код, а не модель.</p>
+          <p class="mine"><mark><strong>Моя часть:</strong> оценка диалогов через Claude API (промпты, ответ строго по JSON-схеме, три прогона с голосованием по большинству), распознавание звонков через Gemini с определением языка и ролей, веб-интерфейс со списком диалогов, фильтрами и подсветкой реплики-доказательства.</mark></p>
+          <p class="stack">Node.js, Express, Claude API, Gemini, HTML/CSS/JS, автотесты</p>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>AegisFlow</h3>
+            <div class="links"><a href="https://daniyar626.github.io/aegisflow/">Демо</a><a href="https://github.com/daniyar626/aegisflow">Код</a></div>
+          </div>
+          <p class="what">Первичный разбор алертов Wazuh под контролем человека</p>
+          <p class="context">2026, учебный проект команды из трёх человек</p>
+          <p>Читает сырые алерты Wazuh, собирает их в инциденты и объясняет каждый вердикт: какой шаблон атаки узнан и сколько баллов дал каждый признак. Любой вывод открывается до исходной записи. Решение принимает аналитик, сам инструмент ничего не блокирует. В демо 211 алертов превращаются в 11 инцидентов. Интерфейс на английском и казахском.</p>
+          <p class="mine"><mark><strong>Моя часть:</strong> весь код. Движок корреляции и оценки по девяти шаблонам атак, журнал решений с SHA-256-отпечатком доказательств, вход и роли с солёными хешами паролей и блокировкой после пяти ошибок, 33 автотеста. Защита от вредного ввода: CSP без внешних запросов, текст из логов выводится только как текст, экспорт в CSV не исполняет формулы.</mark></p>
+          <p class="stack">JavaScript без фреймворков и зависимостей, Node.js test runner</p>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>CashGuard</h3>
+            <div class="links"><a href="https://github.com/daniyar626/cashguard">Код</a></div>
+          </div>
+          <p class="what">ИИ-проверка видео с камер кассы</p>
+          <p class="context">2026, командный проект</p>
+          <p>По видео с камеры кассы находит моменты, которые стоит проверить: таймкод, кадры, что видно в кадре и пункт акта НБРК с дословной цитатой. Работает на своём сервере без облачных моделей, лица не распознаёт. На отложенных видео нашёл 21 нарушение из 22 (recall 95%).</p>
+          <p class="mine"><mark><strong>Моя часть:</strong> разметил 42 видео, сопоставил типы нарушений с актами НБРК и подобрал дословные цитаты, подготовил метрики качества модели: recall, долю ложных срабатываний, MCC.</mark></p>
+          <p class="stack">Python, FastAPI, YOLO, CLIP, PostgreSQL, Docker</p>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>AI Anatomy Tutor</h3>
+            <div class="links"><a href="https://daniyar626.github.io/anatomy-tutor/">Демо</a><a href="https://github.com/daniyar626/anatomy-tutor">Код</a></div>
+          </div>
+          <p class="what">3D-атлас анатомии на казахском и русском</p>
+          <p class="context">2026, сделал по просьбе знакомого</p>
+          <p>Сердце, лёгкие, мозг и почки в 3D: орган можно вращать, переключать виды, читать подписи на казахском, русском и латыни и слушать произношение терминов. Есть тест с очками. Через Gemini работают разбор загруженного изображения и голосовой помощник, который понимает казахскую речь и отвечает голосом.</p>
+          <p class="mine"><mark><strong>Моя часть:</strong> весь проект. 3D-просмотрщик на Three.js, контент на двух языках, тесты, интеграция с Gemini с переходом на запасную модель, если основная перегружена или молчит дольше 25 секунд. Ключ API пользователь вводит сам, он хранится только в его браузере.</mark></p>
+          <p class="stack">JavaScript, Three.js, Gemini API, Web Speech API</p>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Каталог фильмов</h3>
+            <div class="links"><a href="https://github.com/daniyar626/Advanced_Programming_-Python-">Код</a></div>
+          </div>
+          <p class="what">Веб-приложение на Django</p>
+          <p class="context">2025–2026, курс Advanced Programming (Python)</p>
+          <p>Каталог с категориями, отзывами с оценкой от 1 до 5, средним рейтингом и комментариями. Регистрация и вход, JSON-API для списка и добавления фильмов, команда для заполнения базы тестовыми данными, настройки для деплоя.</p>
+          <p class="mine"><mark><strong>Моя часть:</strong> весь проект: модели и связи, представления и шаблоны, API, команда seed_db.</mark></p>
+          <p class="stack">Python, Django, gunicorn, WhiteNoise</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-edu">
+      <h2 id="h-edu"><span class="sticky">Обучение и опыт</span></h2>
+      <div>
+        <ol class="timeline" reversed>
+          <li>
+            <div class="when">06.2026 – 07.2026</div>
+            <div>
+              <h3>Стажёр по кибербезопасности</h3>
+              <p class="org">Astana Hub, служба корпоративной безопасности</p>
+              <p>Обрабатывал алерты XDR и SIEM/NIDS, анализировал логи в Wazuh, Arkime и Suricata, сканировал сеть с Nmap, автоматизировал задачи на PowerShell, участвовал в реагировании на инциденты.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2024 – 2027</div>
+            <div>
+              <h3>Бакалавриат, «Кибербезопасность»</h3>
+              <p class="org">Astana IT University</p>
+              <p>Сейчас 3-й курс, выпуск в 2027 году.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">09.2024 – 05.2025</div>
+            <div>
+              <h3>Преподаватель информатики</h3>
+              <p class="org">Образовательный центр Zerdeli</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2018 – 2024</div>
+            <div>
+              <h3>Назарбаев Интеллектуальная школа</h3>
+              <p class="org">Семей</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="facts">
+          <div>
+            <h3>Сертификаты</h3>
+            <ul>
+              <li>Cisco Certified Support Technician (CCST) Cybersecurity</li>
+              <li>IT Specialist – Cybersecurity (Certiport / Pearson VUE)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Курсы Cisco Networking Academy</h3>
+            <p>CyberOps Associate, Network Security, Ethical Hacker, Junior Cybersecurity Analyst Career Path, CCNA: Introduction to Networks, Linux Essentials.</p>
+          </div>
+          <div>
+            <h3>Практика</h3>
+            <p>TryHackMe, LetsDefend, стенды в VirtualBox и VMware.</p>
+          </div>
+          <div>
+            <h3>Языки</h3>
+            <p>Казахский — родной, русский — свободно, английский — B1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-goals">
+      <h2 id="h-goals"><span class="sticky">Чему хочу научиться</span></h2>
+      <ul class="goals">
+        <li>
+          <h3>Автотесты на Playwright</h3>
+          <p>Покрыть интерфейсы Chygys и AegisFlow end-to-end-тестами, добавить API-тесты и запуск в CI.</p>
+        </li>
+        <li>
+          <h3>AppSec и пентест</h3>
+          <p>Разобрать OWASP Top 10 на практике и научиться находить уязвимости в веб-приложениях, а не только алерты о них.</p>
+        </li>
+        <li>
+          <h3>RAG и LLM-агенты</h3>
+          <p>Строить поиск по документам и агентов, в том числе на локальных моделях, чтобы данные не уходили в облако.</p>
+        </li>
+        <li>
+          <h3>PyTorch и deep learning</h3>
+          <p>В CashGuard я готовил данные и метрики. Следующий шаг — самому обучать модели.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Страница сделана с помощью Claude Code, ноябрь 2026.</span>
+    <a href="https://github.com/daniyar626">github.com/daniyar626</a>
+  </footer>
+</div>
+</body>
+</html>
