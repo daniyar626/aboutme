@@ -61,7 +61,8 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 32px;
     align-items: center;
-    padding: 72px 0 64px;
+    padding-top: 72px;
+    padding-bottom: 64px;
   }
   .hero h1 {
     font-family: var(--display);
@@ -201,7 +202,7 @@
   footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
 
   @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; padding: 52px 0 44px; gap: 20px; }
+    .hero-grid { grid-template-columns: 1fr; padding-top: 52px; padding-bottom: 44px; gap: 20px; }
     .radar-box { max-width: 560px; width: 100%; margin: 0 auto; }
     .project { grid-template-columns: 1fr; gap: 6px; }
     .split { grid-template-columns: 1fr; gap: 44px; }
@@ -229,7 +230,7 @@
         <dt>Класс</dt><dd>Кибербезопасность + LLM-разработка</dd>
         <dt>Уровень</dt><dd>3-й курс Astana IT University</dd>
         <dt>Город</dt><dd>Астана</dd>
-        <dt>Языки</dt><dd>казахский, русский, английский B1</dd>
+        <dt>Языки</dt><dd>казахский, русский, английский B2</dd>
       </dl>
       <p class="intro">Пишу сервисы на LLM и инструменты для специалистов по безопасности. Мне важно, чтобы инструмент показывал не только ответ, но и то, на чём он основан: реплику из диалога, строку из лога, кадр из видео.</p>
       <ul class="contacts" aria-label="Контакты">
@@ -240,7 +241,7 @@
     </div>
     <div class="radar-box">
       <svg id="radar" viewBox="0 0 680 500" role="img" aria-labelledby="radar-title">
-        <title id="radar-title">Характеристика навыков. Сейчас: LLM — A, безопасность — B, веб и JS — B, тестирование — C, Python и ML — C, английский — C.</title>
+        <title id="radar-title">Характеристика навыков. Сейчас: LLM — A, безопасность — B, веб и JS — B, тестирование — C, Python и ML — C, английский — B.</title>
       </svg>
       <div class="legend" aria-hidden="true"><span class="l-now">Сейчас</span><span class="l-goal">Цель к выпуску в 2027</span></div>
     </div>
@@ -276,8 +277,8 @@
           <div><h3>Python и ML</h3><p>Основы scikit-learn, Pandas и NumPy. Разметка данных и метрики качества модели в CashGuard, веб-приложение на Django.</p></div>
         </li>
         <li class="stat" data-axis="en" tabindex="0">
-          <div class="hexgrade" data-now="en">C</div>
-          <div><h3>Английский</h3><p>Уровень B1: читаю документацию и пишу README на английском.</p></div>
+          <div class="hexgrade" data-now="en">B</div>
+          <div><h3>Английский</h3><p>Уровень B2: читаю документацию и пишу README на английском.</p></div>
         </li>
       </ul>
       <div class="scale" aria-label="Шкала оценок">
@@ -491,7 +492,7 @@ const STATS = [
   { id: "web", name: "Веб и JS",     short: "Веб",    now: "B", goal: "B" },
   { id: "qa",  name: "Тестирование", short: "Тесты",  now: "C", goal: "A" },
   { id: "ml",  name: "Python и ML",  short: "ML",     now: "C", goal: "B" },
-  { id: "en",  name: "Английский",   short: "Англ.",  now: "C", goal: "C" },
+  { id: "en",  name: "Английский",   short: "Англ.",  now: "B", goal: "B" },
 ];
 
 (function () {
