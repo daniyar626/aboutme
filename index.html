@@ -123,8 +123,8 @@
   #radar .goal { fill: none; stroke: var(--violet); stroke-width: 1.5; stroke-dasharray: 4 5; }
   #radar .now { fill: url(#nowFill); stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 14px rgba(64, 224, 200, 0.35)); }
   #radar .dot { fill: var(--bg); stroke: var(--teal); stroke-width: 2; }
-  #radar .lbl .gl { font-family: var(--display); font-weight: 600; fill: var(--ink); }
-  #radar .lbl .gn { font-family: var(--text); font-weight: 400; fill: var(--muted); }
+  #radar .lbl .gl { font-family: var(--display); font-weight: 600; fill: var(--teal); }
+  #radar .lbl .gn { font-family: var(--text); font-weight: 500; fill: var(--ink); }
   #radar .lbl { transition: opacity .2s var(--ease); }
   #radar.focus .lbl { opacity: 0.25; }
   #radar.focus .lbl.on { opacity: 1; }
@@ -134,13 +134,13 @@
   .legend span::before { content: ""; display: inline-block; width: 22px; height: 0; margin-right: 8px; vertical-align: middle; }
   .legend .l-now::before { border-top: 2px solid var(--teal); }
   .legend .l-goal::before { border-top: 2px dashed var(--violet); }
-  .stats > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 22px 12px; margin: 0 -12px; border-top: 1px solid var(--line); border-radius: 14px; cursor: default; transition: background .25s var(--ease); }
+  .stats > li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 18px; padding: 22px 12px; margin: 0 -12px; border-top: 1px solid var(--line); border-radius: 14px; cursor: default; transition: background .25s var(--ease); }
   .stats > li:hover, .stats > li:focus { background: rgba(255, 255, 255, 0.03); }
-  .grade { font: 600 2.4rem/1 var(--display); background: linear-gradient(160deg, var(--teal), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grade { font: 600 0.98rem/1.25 var(--display); letter-spacing: -0.02em; padding-top: 3px; background: linear-gradient(160deg, var(--teal), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stats h3 { font-weight: 600; font-size: 1.05rem; margin-bottom: 3px; }
   .stats p { color: var(--muted); font-size: 0.98rem; }
   .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
-  .scale b { display: block; font: 600 1.4rem var(--display); color: var(--ink); }
+  .scale b { display: block; font: 600 1.02rem var(--display); letter-spacing: -0.02em; color: var(--ink); margin-bottom: 2px; }
 
   /* схемы */
   .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 26px; }
@@ -213,7 +213,7 @@
   .goal { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); }
   .goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
   .goal h3 { font: 600 1.3rem/1.15 var(--display); letter-spacing: -0.03em; }
-  .jump { font: 600 1.4rem var(--display); white-space: nowrap; }
+  .jump { font: 600 0.98rem var(--display); letter-spacing: -0.02em; white-space: nowrap; }
   .jump .from { color: var(--muted); }
   .jump .to { color: var(--teal); }
   .jump .arrow { color: var(--muted); font: 400 1rem var(--text); margin: 0 6px; }
@@ -221,7 +221,8 @@
   .seg { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.07); }
   .seg.have { background: linear-gradient(90deg, var(--teal), var(--sky)); }
   .seg.want { background: transparent; box-shadow: inset 0 0 0 1.5px var(--violet); }
-  .seg-labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 14px; }
+  .seg-labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 14px; font-size: 0.6rem; letter-spacing: 0.02em; }
+  .seg-labels span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .goal p { color: var(--muted); }
 
   /* контакты */
@@ -266,8 +267,9 @@
     .section { padding-top: 110px; }
     .board { padding: 20px; }
     .goals { grid-template-columns: 1fr; }
+    .stats > li { grid-template-columns: 1fr; gap: 2px; }
     .scale { grid-template-columns: 1fr; gap: 4px; }
-    .scale div { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
+    .scale div { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; }
     .project { padding-top: 48px; padding-bottom: 48px; }
     .media { border-radius: 18px; }
     .goal-top { flex-wrap: wrap; }
@@ -351,30 +353,30 @@
     <div class="wrap">
       <div class="head">
         <div><span class="mono">[ Навыки ]</span><h2 id="h-skills">Шесть граней</h2></div>
-        <p>Каждая оценка подкреплена тем, что я уже сделал. Если бы все шесть были S, фигура совпала бы с внешней рамкой.</p>
+        <p>Каждая оценка подкреплена тем, что я уже сделал. Если бы все шесть были на уровне «Эксперт», фигура совпала бы с внешней рамкой.</p>
       </div>
       <div class="skills">
         <div class="radar-card">
           <svg id="radar" viewBox="0 0 680 500" role="img" aria-labelledby="radar-title">
-            <title id="radar-title">Навыки. Сейчас: LLM — A, безопасность — B, веб и JS — B, тестирование — C, Python и ML — C, английский — B.</title>
+            <title id="radar-title">Навыки. LLM — уверенно, безопасность — практика, веб и JS — практика, тестирование — основы, Python и ML — основы, английский — практика.</title>
           </svg>
           <div class="legend mono" aria-hidden="true"><span class="l-now">Сейчас</span><span class="l-goal">Цель к 2027</span></div>
         </div>
         <ul class="stats">
-          <li data-axis="llm" tabindex="0"><span class="grade" data-now="llm">A</span><div><h3>LLM</h3><p>Оценка диалогов через Claude API со строгой JSON-схемой и голосованием по трём прогонам. Распознавание звонков, разбор изображений и голосовой помощник на Gemini.</p></div></li>
-          <li data-axis="sec" tabindex="0"><span class="grade" data-now="sec">B</span><div><h3>Безопасность</h3><p>Стажировка в службе корпоративной безопасности Astana Hub: Wazuh, Suricata, Arkime, Nmap. Сертификат Cisco CCST Cybersecurity. Свой инструмент разбора алертов AegisFlow.</p></div></li>
-          <li data-axis="web" tabindex="0"><span class="grade" data-now="web">B</span><div><h3>Веб и JavaScript</h3><p>Node.js и Express в Chygys, приложение без фреймворков в AegisFlow, 3D на Three.js в AI Anatomy Tutor.</p></div></li>
-          <li data-axis="qa" tabindex="0"><span class="grade" data-now="qa">C</span><div><h3>Тестирование</h3><p>33 автотеста в AegisFlow на встроенном тест-раннере Node.js, тесты подсчёта баллов и проверки ответов модели в Chygys.</p></div></li>
-          <li data-axis="ml" tabindex="0"><span class="grade" data-now="ml">C</span><div><h3>Python и ML</h3><p>Основы scikit-learn, Pandas и NumPy. Разметка данных и метрики качества модели в CashGuard.</p></div></li>
-          <li data-axis="en" tabindex="0"><span class="grade" data-now="en">B</span><div><h3>Английский</h3><p>Уровень B2: читаю документацию и пишу README на английском.</p></div></li>
+          <li data-axis="llm" tabindex="0"><span class="grade" data-now="llm">Уверенно</span><div><h3>LLM</h3><p>Оценка диалогов через Claude API со строгой JSON-схемой и голосованием по трём прогонам. Распознавание звонков, разбор изображений и голосовой помощник на Gemini.</p></div></li>
+          <li data-axis="sec" tabindex="0"><span class="grade" data-now="sec">Практика</span><div><h3>Безопасность</h3><p>Стажировка в службе корпоративной безопасности Astana Hub: Wazuh, Suricata, Arkime, Nmap. Сертификат Cisco CCST Cybersecurity. Свой инструмент разбора алертов AegisFlow.</p></div></li>
+          <li data-axis="web" tabindex="0"><span class="grade" data-now="web">Практика</span><div><h3>Веб и JavaScript</h3><p>Node.js и Express в Chygys, приложение без фреймворков в AegisFlow, 3D на Three.js в AI Anatomy Tutor.</p></div></li>
+          <li data-axis="qa" tabindex="0"><span class="grade" data-now="qa">Основы</span><div><h3>Тестирование</h3><p>33 автотеста в AegisFlow на встроенном тест-раннере Node.js, тесты подсчёта баллов и проверки ответов модели в Chygys.</p></div></li>
+          <li data-axis="ml" tabindex="0"><span class="grade" data-now="ml">Основы</span><div><h3>Python и ML</h3><p>Основы scikit-learn, Pandas и NumPy. Разметка данных и метрики качества модели в CashGuard.</p></div></li>
+          <li data-axis="en" tabindex="0"><span class="grade" data-now="en">Практика</span><div><h3>Английский</h3><p>Уровень B2: читаю документацию и пишу README на английском.</p></div></li>
         </ul>
       </div>
       <div class="scale" aria-label="Шкала оценок">
-        <div><b>S</b>могу научить других</div>
-        <div><b>A</b>уверенно делаю сам в проектах</div>
-        <div><b>B</b>делал в проектах, сверяюсь с документацией</div>
-        <div><b>C</b>знаю основы, применял в учёбе</div>
-        <div><b>D</b>только начинаю</div>
+        <div><b>Эксперт</b>могу научить других</div>
+        <div><b>Уверенно</b>делаю сам в реальных проектах</div>
+        <div><b>Практика</b>делал в проектах, сверяюсь с документацией</div>
+        <div><b>Основы</b>знаю основы, применял в учёбе</div>
+        <div><b>Начинаю</b>только начинаю</div>
       </div>
     </div>
   </section>
@@ -613,23 +615,23 @@
       </div>
       <ul class="goals">
         <li class="goal" data-axis="qa">
-          <div class="goal-top"><h3>Автотесты на Playwright</h3><span class="jump" aria-label="Тестирование: сейчас C, цель A"><span class="from" data-now="qa">C</span><span class="arrow">→</span><span class="to" data-goal="qa">A</span></span></div>
-          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span></div>
+          <div class="goal-top"><h3>Автотесты на Playwright</h3><span class="jump" aria-label="Тестирование: сейчас основы, цель уверенно"><span class="from" data-now="qa">Основы</span><span class="arrow">→</span><span class="to" data-goal="qa">Уверенно</span></span></div>
+          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>Начинаю</span><span>Основы</span><span>Практика</span><span>Уверенно</span><span>Эксперт</span></div>
           <p>Покрыть интерфейсы Chygys и AegisFlow end-to-end-тестами, добавить API-тесты и запуск в CI.</p>
         </li>
         <li class="goal" data-axis="sec">
-          <div class="goal-top"><h3>AppSec и пентест</h3><span class="jump" aria-label="Безопасность: сейчас B, цель A"><span class="from" data-now="sec">B</span><span class="arrow">→</span><span class="to" data-goal="sec">A</span></span></div>
-          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span></div>
+          <div class="goal-top"><h3>AppSec и пентест</h3><span class="jump" aria-label="Безопасность: сейчас практика, цель уверенно"><span class="from" data-now="sec">Практика</span><span class="arrow">→</span><span class="to" data-goal="sec">Уверенно</span></span></div>
+          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>Начинаю</span><span>Основы</span><span>Практика</span><span>Уверенно</span><span>Эксперт</span></div>
           <p>Разобрать OWASP Top 10 на практике и научиться находить уязвимости в веб-приложениях, а не только алерты о них.</p>
         </li>
         <li class="goal" data-axis="llm">
-          <div class="goal-top"><h3>RAG и LLM-агенты</h3><span class="jump" aria-label="LLM: сейчас A, цель S"><span class="from" data-now="llm">A</span><span class="arrow">→</span><span class="to" data-goal="llm">S</span></span></div>
-          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span></div>
+          <div class="goal-top"><h3>RAG и LLM-агенты</h3><span class="jump" aria-label="LLM: сейчас уверенно, цель эксперт"><span class="from" data-now="llm">Уверенно</span><span class="arrow">→</span><span class="to" data-goal="llm">Эксперт</span></span></div>
+          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>Начинаю</span><span>Основы</span><span>Практика</span><span>Уверенно</span><span>Эксперт</span></div>
           <p>Строить поиск по документам и агентов, в том числе на локальных моделях, чтобы данные не уходили в облако.</p>
         </li>
         <li class="goal" data-axis="ml">
-          <div class="goal-top"><h3>PyTorch и deep learning</h3><span class="jump" aria-label="Python и ML: сейчас C, цель B"><span class="from" data-now="ml">C</span><span class="arrow">→</span><span class="to" data-goal="ml">B</span></span></div>
-          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span></div>
+          <div class="goal-top"><h3>PyTorch и deep learning</h3><span class="jump" aria-label="Python и ML: сейчас основы, цель практика"><span class="from" data-now="ml">Основы</span><span class="arrow">→</span><span class="to" data-goal="ml">Практика</span></span></div>
+          <div class="segs" aria-hidden="true"></div><div class="seg-labels mono" aria-hidden="true"><span>Начинаю</span><span>Основы</span><span>Практика</span><span>Уверенно</span><span>Эксперт</span></div>
           <p>В CashGuard я готовил данные и метрики. Следующий шаг — самому обучать модели.</p>
         </li>
       </ul>
@@ -656,16 +658,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* Навыки. Чтобы поменять оценку, исправьте букву:
-   now — уровень сейчас, goal — цель к выпуску. Шкала: S, A, B, C, D. */
+   now — уровень сейчас, goal — цель к выпуску.
+   Уровни: Начинаю, Основы, Практика, Уверенно, Эксперт. */
 const STATS = [
-  { id: "llm", name: "LLM",          short: "LLM",   now: "A", goal: "S" },
-  { id: "sec", name: "Безопасность", short: "ИБ",    now: "B", goal: "A" },
-  { id: "web", name: "Веб и JS",     short: "Веб",   now: "B", goal: "B" },
-  { id: "qa",  name: "Тестирование", short: "Тесты", now: "C", goal: "A" },
-  { id: "ml",  name: "Python и ML",  short: "ML",    now: "C", goal: "B" },
-  { id: "en",  name: "Английский",   short: "Англ.", now: "B", goal: "B" },
+  { id: "llm", name: "LLM",          short: "LLM",   now: "Уверенно", goal: "Эксперт"  },
+  { id: "sec", name: "Безопасность", short: "ИБ",    now: "Практика", goal: "Уверенно" },
+  { id: "web", name: "Веб и JS",     short: "Веб",   now: "Практика", goal: "Практика" },
+  { id: "qa",  name: "Тестирование", short: "Тесты", now: "Основы",   goal: "Уверенно" },
+  { id: "ml",  name: "Python и ML",  short: "ML",    now: "Основы",   goal: "Практика" },
+  { id: "en",  name: "Английский",   short: "Англ.", now: "Практика", goal: "Практика" },
 ];
-const LEVEL = { D: 1, C: 2, B: 3, A: 4, S: 5 };
+const LEVEL = { "Начинаю": 1, "Основы": 2, "Практика": 3, "Уверенно": 4, "Эксперт": 5 };
 const STILL = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- свет за курсором на первом экране ---------- */
@@ -705,20 +708,20 @@ const STILL = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el("stop", { offset: "1", "stop-color": "#8B8CFF", "stop-opacity": "0.3" }, lg);
     for (let lv = 1; lv <= 5; lv++) el("polygon", { class: "ring" + (lv === 5 ? " outer" : ""), points: shape(STATS.map(() => (R * lv) / 5)) });
     STATS.forEach((_, i) => { const [x, y] = point(i, R); el("line", { class: "spoke", x1: 0, y1: 0, x2: x, y2: y }); });
-    "DCBAS".split("").forEach((g, k) => { const [x, y] = point(0, (R * (k + 1)) / 5); el("text", { class: "lv", x: x + 7, y: y + 4 }).textContent = g; });
     el("polygon", { class: "goal", points: shape(STATS.map(s => (R * LEVEL[s.goal]) / 5)) });
     el("polygon", { class: "now", points: shape(STATS.map(s => (R * LEVEL[s.now]) / 5)) });
-    const big = compact ? 44 : 30, small = compact ? 26 : 16.5;
+    // подпись у вершины: название навыка, под ним уровень
+    const first = compact ? 28 : 17.5, second = compact ? 24 : 15;
     STATS.forEach((s, i) => {
       const [x, y] = point(i, (R * LEVEL[s.now]) / 5);
       el("circle", { class: "dot", "data-axis": s.id, cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5 });
       const [lx, ly] = point(i, R + 24);
       const cos = Math.cos(angle(i)), sin = Math.sin(angle(i));
       const anchor = Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
-      const top = sin < -0.9 ? ly - small - 10 : sin > 0.9 ? ly + big * 0.8 : ly - 2;
+      const top = sin < -0.9 ? ly - second - 10 : sin > 0.9 ? ly + first * 0.9 : ly - 4;
       const t = el("text", { class: "lbl", "data-axis": s.id, "text-anchor": anchor });
-      el("tspan", { class: "gl", x: lx.toFixed(1), y: top.toFixed(1), "font-size": big }, t).textContent = s.now;
-      el("tspan", { class: "gn", x: lx.toFixed(1), dy: (small + 6).toFixed(1), "font-size": small }, t).textContent = compact ? s.short : s.name;
+      el("tspan", { class: "gn", x: lx.toFixed(1), y: top.toFixed(1), "font-size": first }, t).textContent = compact ? s.short : s.name;
+      el("tspan", { class: "gl", x: lx.toFixed(1), dy: (second + 7).toFixed(1), "font-size": second }, t).textContent = s.now;
     });
     fit();
   }
@@ -745,6 +748,9 @@ const STILL = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   STATS.forEach(s => {
     document.querySelectorAll('[data-now="' + s.id + '"]').forEach(e => { e.textContent = s.now; });
     document.querySelectorAll('[data-goal="' + s.id + '"]').forEach(e => { e.textContent = s.goal; });
+    document.querySelectorAll('.goal[data-axis="' + s.id + '"] .jump').forEach(e => {
+      e.setAttribute("aria-label", s.name + ": сейчас " + s.now.toLowerCase() + ", цель " + s.goal.toLowerCase());
+    });
     document.querySelectorAll('.goal[data-axis="' + s.id + '"] .segs').forEach(box => {
       box.innerHTML = "";
       for (let lv = 1; lv <= 5; lv++) {
