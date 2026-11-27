@@ -328,17 +328,18 @@
           <h3>Интересы</h3>
           <ul class="rows">
             <li><b>Мониторинг и защита</b><span>На стажировке в Astana Hub работал с Wazuh, Suricata и Arkime. Меня занимает задача найти среди сотен алертов те, на которые действительно нужно реагировать.</span></li>
-            <li><b>LLM, которым можно доверять</b><span>Строгая JSON-схема ответа, несколько прогонов с голосованием, проверка результата кодом. Модель предлагает, решение остаётся за человеком.</span></li>
-            <li><b>Инструменты на казахском</b><span>AegisFlow и AI Anatomy Tutor работают на казахском и русском, Chygys понимает ещё и английский. Казахский — мой родной язык, и я хочу, чтобы хорошие инструменты были на нём.</span></li>
+            <li><b>LLM, которым можно доверять</b><span>Так устроен Chygys: строгая JSON-схема ответа, три прогона с голосованием, баллы считает код. Модель предлагает, решение остаётся за человеком.</span></li>
+            <li><b>Модели, проверенные на данных</b><span>В CashGuard от разметки и выбора метрики зависело, можно ли верить модели. Поэтому recall и ложные тревоги считали на отложенных видео, а не на обучающих.</span></li>
+            <li><b>Инструменты на казахском</b><span>Chygys оценивает диалоги на казахском, русском и английском, AegisFlow и AI Anatomy Tutor тоже работают на казахском. Это мой родной язык, и я хочу, чтобы хорошие инструменты были на нём.</span></li>
             <li><b>Объяснять другим</b><span>Год преподавал информатику в образовательном центре Zerdeli. Это научило разбирать сложное на простые шаги.</span></li>
           </ul>
         </div>
         <div>
           <h3>Сильные стороны</h3>
           <ul class="rows">
-            <li><b>Довожу до конца</b><span>Все четыре проекта работают, у трёх есть живое демо. AegisFlow сдан с 33 автотестами и сценарием защиты.</span></li>
-            <li><b>Быстро осваиваю новое</b><span>Под задачу беру новый инструмент: Three.js для 3D-атласа, голосовой API Gemini для казахской речи.</span></li>
-            <li><b>Внимателен к деталям</b><span>Разметил 42 видео для CashGuard и сверил каждое нарушение с актом НБРК. В AegisFlow продумал 19 пограничных случаев, от пустого файла до сбоя хранилища.</span></li>
+            <li><b>Довожу до конца</b><span>Все четыре проекта работают: у Chygys есть живое демо, CashGuard запускается одной командой в Docker, AegisFlow сдан с 33 автотестами.</span></li>
+            <li><b>Быстро осваиваю новое</b><span>Под задачу беру новый инструмент: Claude API и распознавание речи через Gemini для Chygys, Three.js для 3D-атласа.</span></li>
+            <li><b>Внимателен к деталям</b><span>Разметил 42 видео для CashGuard и подобрал к каждому типу нарушения дословную цитату из акта НБРК. В Chygys у каждого балла есть реплика-доказательство.</span></li>
           </ul>
           <p class="langs"><b>Языки:</b> казахский — родной, русский — свободно, английский — B2.</p>
         </div>
@@ -382,14 +383,27 @@
     <div class="wrap">
       <div class="head">
         <div><span class="mono">[ Как устроено ]</span><h2 id="h-inside">Путь данных</h2></div>
-        <p>Схемы двух проектов: откуда приходят данные и что с ними происходит. Блоки с бирюзовой рамкой написал я.</p>
+        <p>Схемы трёх проектов: откуда приходят данные и что с ними происходит. Блоки с бирюзовой рамкой — моя часть.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Схема проекта">
-        <button role="tab" aria-selected="true" aria-controls="g-chygys" id="t-chygys">Chygys</button>
+        <button role="tab" aria-selected="true" aria-controls="g-cash" id="t-cash">CashGuard</button>
+        <button role="tab" aria-selected="false" aria-controls="g-chygys" id="t-chygys">Chygys</button>
         <button role="tab" aria-selected="false" aria-controls="g-aegis" id="t-aegis">AegisFlow</button>
       </div>
       <div class="board">
-        <div class="graph" id="g-chygys" role="tabpanel" aria-labelledby="t-chygys" data-edges='[["in","gem"],["gem","cl"],["chk","cl"],["cl","vote"],["vote","code"],["code","out"]]'>
+        <div class="graph" id="g-cash" role="tabpanel" aria-labelledby="t-cash" data-edges='[["vid","det"],["det","rules"],["det","model"],["lab","model"],["lab","met"],["model","met"],["rules","ep"],["model","ep"],["ep","rep"],["acts","rep"]]'>
+          <svg class="wires" aria-hidden="true"></svg>
+          <div class="node" data-node="vid" style="grid-column:1;grid-row:1"><span class="mono">Видео</span><p>Запись с камеры кассы</p></div>
+          <div class="node" data-node="det" style="grid-column:2;grid-row:1"><span class="mono">YOLO + CLIP</span><p>Находит людей, телефоны, сумки и деньги, описывает сцену дважды в секунду</p></div>
+          <div class="node" data-node="rules" style="grid-column:3;grid-row:1"><span class="mono">Правила</span><p>Телефон в руках кассира, второй посетитель, перекрытая камера</p></div>
+          <div class="node mine" data-node="lab" style="grid-column:1;grid-row:3"><span class="mono">Разметка</span><p>42 видео: 22 с нарушением и 20 чистых, секунда и тип нарушения</p></div>
+          <div class="node" data-node="model" style="grid-column:3;grid-row:2"><span class="mono">Модель</span><p>Обучена на разметке: замечает, что поменялось в кадре</p></div>
+          <div class="node mine" data-node="met" style="grid-column:3;grid-row:3"><span class="mono">Метрики</span><p>Recall 21 из 22, ложные тревоги и MCC на отложенных видео</p></div>
+          <div class="node" data-node="ep" style="grid-column:4;grid-row:1 / span 2"><span class="mono">Эпизоды</span><p>Подозрительные моменты с таймкодом и кадрами-доказательствами</p></div>
+          <div class="node mine" data-node="acts" style="grid-column:4;grid-row:3"><span class="mono">Акты НБРК</span><p>Каждый тип нарушения связан с пунктом акта и дословной цитатой</p></div>
+          <div class="node" data-node="rep" style="grid-column:5;grid-row:1 / span 3"><span class="mono">Отчёт</span><p>Таймкод, кадры, что видно, почему это может быть нарушением и пункт акта НБРК</p></div>
+        </div>
+        <div class="graph" id="g-chygys" role="tabpanel" aria-labelledby="t-chygys" hidden data-edges='[["in","gem"],["gem","cl"],["chk","cl"],["cl","vote"],["vote","code"],["code","out"]]'>
           <svg class="wires" aria-hidden="true"></svg>
           <div class="node" data-node="in" style="grid-column:1;grid-row:1"><span class="mono">Диалог</span><p>Чат или запись звонка на русском, казахском или английском</p></div>
           <div class="node" data-node="chk" style="grid-column:1;grid-row:2"><span class="mono">Чек-лист</span><p>Критерии, веса, шкалы, N/A и грубые ошибки</p></div>
@@ -409,7 +423,7 @@
           <div class="node mine" data-node="hum" style="grid-column:5;grid-row:1 / span 2"><span class="mono">Аналитик</span><p>Подтверждает, отклоняет или эскалирует. Решение попадает в журнал с SHA-256</p></div>
         </div>
       </div>
-      <p class="board-note">В AegisFlow весь код мой, поэтому выделены все блоки. В Chygys — оценка через Claude, распознавание через Gemini и интерфейс.</p>
+      <p class="board-note">В CashGuard я отвечал за данные: разметку, связь с актами НБРК и метрики качества. В Chygys — оценка через Claude, распознавание через Gemini и интерфейс. В AegisFlow весь код мой.</p>
     </div>
   </section>
 
@@ -434,6 +448,19 @@
       </article>
 
       <article class="project flip">
+        <div class="media plate" aria-hidden="true"><strong>21 <i>из</i> 22</strong><span>нарушений кассира найдено на отложенных видео, recall 95%</span></div>
+        <div>
+          <p class="kicker mono">2026, командный проект</p>
+          <h3>CashGuard</h3>
+          <p class="lede">ИИ-проверка видео с камер кассы</p>
+          <p class="desc">По видео с камеры кассы находит моменты, которые стоит проверить: таймкод, кадры, что видно в кадре и пункт акта НБРК с дословной цитатой. Работает на своём сервере без облачных моделей, лица не распознаёт.</p>
+          <div class="mine-block"><span class="mono">Моя часть</span>Разметил 42 видео, сопоставил типы нарушений с актами НБРК и подобрал дословные цитаты, подготовил метрики качества модели: recall, долю ложных срабатываний, MCC.</div>
+          <p class="stack">Стек команды: Python, FastAPI, YOLO, CLIP, PostgreSQL, Docker</p>
+          <div class="links"><a class="btn" href="https://github.com/daniyar626/cashguard">Код на GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="project">
         <div class="media layers" tabindex="0" aria-label="Слои защиты AegisFlow, наведите, чтобы раздвинуть">
           <div class="stack3d" aria-hidden="true">
             <div class="layer" style="--i:0"><span>CSP: никаких внешних запросов</span></div>
@@ -454,7 +481,7 @@
         </div>
       </article>
 
-      <article class="project">
+      <article class="project flip">
         <a class="media" href="https://daniyar626.github.io/anatomy-tutor/" aria-label="Открыть демо AI Anatomy Tutor"><img src="img/anatomy.jpg" width="1200" height="750" loading="lazy" alt="Демо AI Anatomy Tutor: 3D-модель сердца с подписями на казахском"></a>
         <div>
           <p class="kicker mono">2026, сделал один по просьбе знакомого</p>
@@ -464,19 +491,6 @@
           <div class="mine-block"><span class="mono">Моя часть</span>Весь проект. 3D-просмотрщик на Three.js, контент на двух языках, тесты, интеграция с Gemini с переходом на запасную модель, если основная перегружена или молчит дольше 25 секунд. Ключ API пользователь вводит сам, он хранится только в его браузере.</div>
           <p class="stack">JavaScript, Three.js, Gemini API, Web Speech API</p>
           <div class="links"><a class="btn solid" href="https://daniyar626.github.io/anatomy-tutor/">Открыть демо</a><a class="btn" href="https://github.com/daniyar626/anatomy-tutor">Код на GitHub</a></div>
-        </div>
-      </article>
-
-      <article class="project flip">
-        <div class="media plate" aria-hidden="true"><strong>21 <i>из</i> 22</strong><span>нарушений кассира найдено на отложенных видео, recall 95%</span></div>
-        <div>
-          <p class="kicker mono">2026, командный проект</p>
-          <h3>CashGuard</h3>
-          <p class="lede">ИИ-проверка видео с камер кассы</p>
-          <p class="desc">По видео с камеры кассы находит моменты, которые стоит проверить: таймкод, кадры, что видно в кадре и пункт акта НБРК с дословной цитатой. Работает на своём сервере без облачных моделей, лица не распознаёт.</p>
-          <div class="mine-block"><span class="mono">Моя часть</span>Разметил 42 видео, сопоставил типы нарушений с актами НБРК и подобрал дословные цитаты, подготовил метрики качества модели: recall, долю ложных срабатываний, MCC.</div>
-          <p class="stack">Стек команды: Python, FastAPI, YOLO, CLIP, PostgreSQL, Docker</p>
-          <div class="links"><a class="btn" href="https://github.com/daniyar626/cashguard">Код на GitHub</a></div>
         </div>
       </article>
     </div>
@@ -760,6 +774,11 @@ const STILL = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         x2 = b.left - box.left;  y2 = b.top + b.height / 2 - box.top;
         const k = (x2 - x1) * 0.55;
         d = "M" + x1 + "," + y1 + " C" + (x1 + k) + "," + y1 + " " + (x2 - k) + "," + y2 + " " + x2 + "," + y2;
+      } else if (b.bottom <= a.top + 2) {
+        x1 = a.left + a.width / 2 - box.left; y1 = a.top - box.top;
+        x2 = b.left + b.width / 2 - box.left; y2 = b.bottom - box.top;
+        const k = Math.max(16, (y1 - y2) * 0.5);
+        d = "M" + x1 + "," + y1 + " C" + x1 + "," + (y1 - k) + " " + x2 + "," + (y2 + k) + " " + x2 + "," + y2;
       } else {
         x1 = a.left + a.width / 2 - box.left; y1 = a.bottom - box.top;
         x2 = b.left + b.width / 2 - box.left; y2 = b.top - box.top;
