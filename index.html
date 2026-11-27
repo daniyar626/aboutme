@@ -225,6 +225,16 @@
   .seg-labels span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .goal p { color: var(--muted); }
 
+  /* как сделана страница */
+  .versions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .ver { position: relative; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); }
+  .ver .mono { display: block; margin-bottom: 10px; }
+  .ver h3 { font: 600 1rem/1.25 var(--display); letter-spacing: -0.02em; margin-bottom: 6px; }
+  .ver p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+  .ver.now { border-color: rgba(64, 224, 200, 0.55); box-shadow: 0 0 0 1px rgba(64, 224, 200, 0.12), 0 20px 50px -24px rgba(64, 224, 200, 0.35); }
+  .ver.now .mono { color: var(--teal); }
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
   /* контакты */
   .contact { padding-top: 160px; padding-bottom: 48px; }
   .contact h2 { font: 800 clamp(2.6rem, 8vw, 7.4rem)/0.95 var(--display); letter-spacing: -0.06em; margin-bottom: 30px; }
@@ -240,7 +250,8 @@
   }
   @media (max-width: 1000px) {
     .nav { display: none; }
-    .head, .cols, .skills, .tools, .certs { grid-template-columns: 1fr; }
+    .head, .cols, .skills, .tools, .certs, .roles { grid-template-columns: 1fr; }
+    .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .head { gap: 14px; }
     .radar-card { position: static; }
     .project, .project.flip { grid-template-columns: 1fr; gap: 32px; }
@@ -268,6 +279,7 @@
     .board { padding: 20px; }
     .goals { grid-template-columns: 1fr; }
     .stats > li { grid-template-columns: 1fr; gap: 2px; }
+    .versions { grid-template-columns: 1fr; }
     .scale { grid-template-columns: 1fr; gap: 4px; }
     .scale div { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; }
     .project { padding-top: 48px; padding-bottom: 48px; }
@@ -288,6 +300,7 @@
       <a href="#inside">Как устроено</a>
       <a href="#projects">Проекты</a>
       <a href="#path">Опыт</a>
+      <a href="#process">Как сделано</a>
     </nav>
     <a class="btn" href="#contact">Связаться</a>
   </div>
@@ -635,6 +648,42 @@
           <p>В CashGuard я готовил данные и метрики. Следующий шаг — самому обучать модели.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="h-process">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="mono">[ Как сделана эта страница ]</span><h2 id="h-process">Вместе с Claude Code</h2></div>
+        <p>Задание было сделать страницу о себе с помощью AI-инструмента. Я делал её в Claude Code: за один вечер вышло около десяти версий, каждая сохранена в git.</p>
+      </div>
+      <ol class="versions">
+        <li class="ver"><span class="mono">v1 · 3c48cc2</span><h3>Первый черновик</h3><p>Светлая страница: Claude Code прочитал мои репозитории и собрал проекты.</p></li>
+        <li class="ver"><span class="mono">v2 · af8fa09</span><h3>График навыков</h3><p>Моя идея: показать навыки шестиугольником, как характеристики в играх.</p></li>
+        <li class="ver"><span class="mono">v4 · 57fb21e</span><h3>RPG-карточка</h3><p>Попробовали стиль игры: квесты, инвентарь, перки. Потом я от него отказался.</p></li>
+        <li class="ver"><span class="mono">v5 · 77c230b</span><h3>Без игровых терминов</h3><p>Убрал фото и RPG-слова, оставил только имя. Появился 3D-кристалл.</p></li>
+        <li class="ver"><span class="mono">v7 · d5343ec</span><h3>Тёмный дизайн</h3><p>По референсам, которые я нашёл: кристалл из частиц и схемы данных.</p></li>
+        <li class="ver now"><span class="mono">v9 · 66c7261</span><h3>Финальные правки</h3><p>Chygys и CashGuard на первом месте, уровни навыков словами.</p></li>
+      </ol>
+      <div class="roles">
+        <div class="tool-card">
+          <h3>Что решал я</h3>
+          <ul>
+            <li><b>Идею и подачу</b><span>График навыков-шестиугольник, референсы дизайна, отказ от фото и игровых терминов</span></li>
+            <li><b>Содержание</b><span>Какие проекты главные, что именно я делал в командных, сильные стороны и цели</span></li>
+            <li><b>Честность</b><span>Уровни навыков предложил Claude Code по моим проектам, я их проверил и заменил буквы на слова</span></li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <h3>Что делал Claude Code</h3>
+          <ul>
+            <li><b>Сбор фактов</b><span>Прочитал README, код и коммиты моих репозиториев, уточнял у меня спорные места</span></li>
+            <li><b>Код</b><span>HTML, CSS и JavaScript, частицы на Three.js с шейдерами, схемы на SVG</span></li>
+            <li><b>Проверку</b><span>Снял скриншоты живых демо, проверил страницу в браузере на компьютере и телефоне</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="board-note">Вся история изменений — в <a href="https://github.com/daniyar626/daniyar626.github.io/commits/main">коммитах репозитория</a>.</p>
     </div>
   </section>
 </main>
